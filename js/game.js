@@ -47,6 +47,9 @@ const Game = {
         this.isPaused = false;
         this.hintShown = false;
         this.dailyCountry = null;
+        if (typeof document !== 'undefined') {
+            document.body.classList.remove('time-danger-overlay');
+        }
     },
 
     // Start a game mode
@@ -307,19 +310,23 @@ const Game = {
     // Timer
     startTimer() {
         if (this.mode === this.MODES.LEARN) return; // No timer in learn mode
-        
+
         this.stopTimer();
-        
+
         this.timer = setInterval(() => {
             if (this.isPaused) return;
-            
+
             this.timeLeft--;
             this.updateTimerDisplay();
-            
+
             if (this.timeLeft <= 5 && this.timeLeft > 0) {
-                Audio.playTick();
+                if (typeof Audio.playUrgentTick === 'function') {
+                    Audio.playUrgentTick();
+                } else {
+                    Audio.playTick();
+                }
             }
-            
+
             if (this.timeLeft <= 0) {
                 this.handleTimeout();
             }
@@ -331,26 +338,35 @@ const Game = {
             clearInterval(this.timer);
             this.timer = null;
         }
+        if (typeof document !== 'undefined') {
+            document.body.classList.remove('time-danger-overlay');
+        }
     },
 
     updateTimerDisplay() {
         const timerEl = document.getElementById('timer');
         const timeDisplay = document.getElementById('time-display');
-        
+
         if (timeDisplay) {
             timeDisplay.textContent = this.timeLeft;
         }
-        
+
         if (timerEl) {
             timerEl.classList.remove('warning', 'danger');
+            if (typeof document !== 'undefined') {
+                document.body.classList.remove('time-danger-overlay');
+            }
+
             if (this.timeLeft <= 5) {
                 timerEl.classList.add('danger');
+                if (typeof document !== 'undefined') {
+                    document.body.classList.add('time-danger-overlay');
+                }
             } else if (this.timeLeft <= 10) {
                 timerEl.classList.add('warning');
             }
         }
     },
-
     handleTimeout() {
         this.stopTimer();
         

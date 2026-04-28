@@ -147,6 +147,11 @@ const Audio = {
         this.playTone(440, 0.05, 'sine', 0.1);
     },
 
+    playUrgentTick() {
+        // Urgent timer tick for last 5 seconds
+        this.playTone(800, 0.08, 'square', 0.2);
+    },
+
     playMascot() {
         // Cute friendly sound
         this.playSequence([
