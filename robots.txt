@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flag-guesser.example.com/sitemap.xml

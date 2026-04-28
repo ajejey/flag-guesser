@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Flags Quiz - Test Your Knowledge of Europe's Flags</title>
+    <meta name="description" content="Can you name all the flags of Europe? Take our interactive European Flags Quiz! From the tricolors of France and Italy to the unique patterns of the Balkans. Free online game.">
+    <meta name="keywords" content="european flags quiz, flags of europe, guess european flags, europe geography quiz, learn european flags">
+    <link rel="canonical" href="https://flag-guesser.example.com/european-flags-quiz.html">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flag-guesser.example.com/european-flags-quiz.html">
+    <meta property="og:title" content="European Flags Quiz - Master the Flags of Europe">
+    <meta property="og:description" content="How well do you know Europe? Test your flag knowledge in this fun, interactive quiz.">
+    <meta property="og:image" content="https://flag-guesser.example.com/assets/og-image-europe.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://flag-guesser.example.com/european-flags-quiz.html">
+    <meta property="twitter:title" content="European Flags Quiz - Master the Flags of Europe">
+    <meta property="twitter:description" content="How well do you know Europe? Test your flag knowledge in this fun, interactive quiz.">
+    <meta property="twitter:image" content="https://flag-guesser.example.com/assets/og-image-europe.png">
+
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "European Flags Quiz",
+      "operatingSystem": "Web",
+      "applicationCategory": "GameApplication",
+      "genre": "Educational",
+      "description": "A region-specific mode of Flag Guesser focusing on European country flags."
+    }
+    </script>
+    
+    <!-- Flag Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .region-banner {
+            background: linear-gradient(135deg, #003399 0%, #3366CC 100%);
+            color: white;
+            padding: var(--space-md);
+            text-align: center;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-md);
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    
+    <div class="app-container">
+        <div class="region-banner">
+            <strong>EUROPE SPECIAL</strong> - Discover the flags of the European continent!
+        </div>
+
+        <header class="main-header">
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: var(--space-md);">
+                    <div class="mascot">
+                        <svg viewBox="0 0 100 100" class="mascot-svg">
+                            <ellipse cx="50" cy="60" rx="35" ry="30" fill="#F5F5F5"/>
+                            <circle cx="50" cy="35" r="28" fill="#F5F5F5"/>
+                            <circle cx="22" cy="18" r="10" fill="#2C3E50"/>
+                            <circle cx="78" cy="18" r="10" fill="#2C3E50"/>
+                            <ellipse cx="38" cy="32" rx="8" ry="10" fill="#2C3E50"/>
+                            <ellipse cx="62" cy="32" rx="8" ry="10" fill="#2C3E50"/>
+                            <circle cx="38" cy="32" r="3" fill="white"/>
+                            <circle cx="62" cy="32" r="3" fill="white"/>
+                            <circle cx="38" cy="32" r="1.5" fill="#2C3E50"/>
+                            <circle cx="62" cy="32" r="1.5" fill="#2C3E50"/>
+                            <ellipse cx="50" cy="42" rx="4" ry="3" fill="#2C3E50"/>
+                            <path d="M45 48 Q50 52 55 48" stroke="#2C3E50" stroke-width="2" fill="none"/>
+                            <circle cx="28" cy="40" r="4" fill="#FFB6C1" opacity="0.5"/>
+                            <circle cx="72" cy="40" r="4" fill="#FFB6C1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="brand">
+                        <h1>Flag Guesser</h1>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon" id="score-icon"></span>
+                    <span id="total-score" class="stat-value">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <section id="game-screen" class="screen active">
+                <div class="game-header">
+                    <a href="index.html" class="btn btn-back">← Home</a>
+                    <div class="game-progress">
+                        <span id="current-question">1</span> / <span id="total-questions">10</span>
+                    </div>
+                    <div class="timer" id="timer">
+                        <span id="time-display">30</span>s
+                    </div>
+                </div>
+                
+                <div class="game-area">
+                    <div class="mascot-speech" id="mascot-speech">
+                        <div class="speech-bubble">
+                            <p id="mascot-text">How well do you know Europe?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flag-display" id="flag-display"></div>
+                    <div class="answer-options" id="answer-options"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SEO & AdSense Section -->
+    <footer class="seo-footer">
+        <section class="seo-content">
+            <h2>Why Study European Flags?</h2>
+            <p>Europe is home to some of the oldest and most iconic flags in the world. From the <em>Dannebrog</em> (Denmark) to the <em>Tricolore</em> (France), each flag tells a story of revolution, monarchy, and unity. Our <strong>European Flags Quiz</strong> is updated for 2026 to include all sovereign nations and major territories within the European continent.</p>
+        </section>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof app !== 'undefined') {
+                app.startMode('classic', { continent: 'Europe' });
+            }
+        });
+    </script>
+</body>
+</html>

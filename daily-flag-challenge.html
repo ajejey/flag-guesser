@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Flag Challenge - A New World Flag Quiz Every Day</title>
+    <meta name="description" content="Play the Daily Flag Challenge! A Wordle-style flag guessing game where you get one new flag to identify every 24 hours. Compete with friends and maintain your streak.">
+    <meta name="keywords" content="daily flag challenge, daily flag game, flag wordle, daily geography quiz, flag guessing game daily">
+    <link rel="canonical" href="https://flag-guesser.example.com/daily-flag-challenge.html">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flag-guesser.example.com/daily-flag-challenge.html">
+    <meta property="og:title" content="Daily Flag Challenge - Can You Guess Today's Flag?">
+    <meta property="og:description" content="Join thousands of players in today's flag challenge. One flag, one goal. Can you keep the streak alive?">
+    <meta property="og:image" content="https://flag-guesser.example.com/assets/og-image-daily.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://flag-guesser.example.com/daily-flag-challenge.html">
+    <meta property="twitter:title" content="Daily Flag Challenge - Can You Guess Today's Flag?">
+    <meta property="twitter:description" content="Join thousands of players in today's flag challenge. One flag, one goal. Can you keep the streak alive?">
+    <meta property="twitter:image" content="https://flag-guesser.example.com/assets/og-image-daily.png">
+
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Daily Flag Challenge",
+      "operatingSystem": "Web",
+      "applicationCategory": "GameApplication",
+      "genre": "Educational",
+      "description": "A daily challenge mode for Flag Guesser, featuring a new world flag every 24 hours."
+    }
+    </script>
+    
+    <!-- Flag Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .daily-special-header {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            color: var(--color-text);
+            padding: var(--space-md);
+            text-align: center;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-md);
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    
+    <div class="app-container">
+        <div class="daily-special-header">
+            🌟 TODAY'S GLOBAL CHALLENGE 🌟
+        </div>
+
+        <header class="main-header">
+            <div class="logo-section">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: var(--space-md);">
+                    <div class="mascot">
+                        <svg viewBox="0 0 100 100" class="mascot-svg">
+                            <ellipse cx="50" cy="60" rx="35" ry="30" fill="#F5F5F5"/>
+                            <circle cx="50" cy="35" r="28" fill="#F5F5F5"/>
+                            <circle cx="22" cy="18" r="10" fill="#2C3E50"/>
+                            <circle cx="78" cy="18" r="10" fill="#2C3E50"/>
+                            <ellipse cx="38" cy="32" rx="8" ry="10" fill="#2C3E50"/>
+                            <ellipse cx="62" cy="32" rx="8" ry="10" fill="#2C3E50"/>
+                            <circle cx="38" cy="32" r="3" fill="white"/>
+                            <circle cx="62" cy="32" r="3" fill="white"/>
+                            <circle cx="38" cy="32" r="1.5" fill="#2C3E50"/>
+                            <circle cx="62" cy="32" r="1.5" fill="#2C3E50"/>
+                            <ellipse cx="50" cy="42" rx="4" ry="3" fill="#2C3E50"/>
+                            <path d="M45 48 Q50 52 55 48" stroke="#2C3E50" stroke-width="2" fill="none"/>
+                            <circle cx="28" cy="40" r="4" fill="#FFB6C1" opacity="0.5"/>
+                            <circle cx="72" cy="40" r="4" fill="#FFB6C1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="brand">
+                        <h1>Flag Guesser</h1>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon" id="score-icon"></span>
+                    <span id="total-score" class="stat-value">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <section id="game-screen" class="screen active">
+                <div class="game-header">
+                    <a href="index.html" class="btn btn-back">← Home</a>
+                    <div class="game-progress">
+                        Daily Challenge
+                    </div>
+                    <div class="timer" id="timer">
+                        <span id="time-display">--</span>
+                    </div>
+                </div>
+                
+                <div class="game-area">
+                    <div class="mascot-speech" id="mascot-speech">
+                        <div class="speech-bubble">
+                            <p id="mascot-text">Do you know today's flag?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flag-display" id="flag-display"></div>
+                    <div class="answer-options" id="answer-options"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SEO & AdSense Section -->
+    <footer class="seo-footer">
+        <section class="seo-content">
+            <h2>The Science of Daily Learning</h2>
+            <p>Our <strong>Daily Flag Challenge</strong> is built on the principle of spaced repetition. By identifying just one unique flag every day, you build long-term memory connections that far outlast cramming sessions. Thousands of players join every morning to test their geography skills and build their global streaks.</p>
+        </section>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof app !== 'undefined') {
+                app.startDailyChallenge();
+            }
+        });
+    </script>
+</body>
+</html>
